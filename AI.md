@@ -1,5 +1,9 @@
 # AI usage docs
 
+## 2026-11-25 — Drop cross-origin auth experiment from PR #43
+
+- AI assistance: OpenCode (Big Pickle) removed the leftover cross-origin auth setup from the reservation branch. `backend/main.py` no longer overrides `SESSION_SAME_SITE` from an env var (`"strict"` again, as on `main`), no longer registers `CORSMiddleware` or AuthTuna's middlewares by hand, and calls `init_app(app)` again. `backendApiInterceptor` and its existing spec no longer set/assert `withCredentials`, since the browser calls the backend through the same-origin `/api/` proxy. No new tests were generated. Verification: backend Ruff check/format and pytest passed; frontend ESLint, oxfmt check, `ng test` (10 passed) and `ng build` passed (only the pre-existing Google Fonts budget warning). Attribution: `@Kseroten1` (Damian Klein, verified with `gh api user`).
+
 ## 2026-11-18 — Fix local "Passkey login expired" in tutorial Option 2
 
 - AI assistance: OpenCode (Big Pickle) traced the local `Passkey login expired` error to the Starlette `session` cookie carrying the WebAuthn challenge: `frontend.localhost` and `backend.localhost` are different sites, so the default `SameSite=Lax` cookie was not sent to `/login/passkey/complete`. It now sets AuthTuna's `SESSION_SAME_SITE` to `none` by default (overridable by env) and adds AuthTuna's middlewares directly instead of calling `init_app()`, so `SessionMiddleware` uses `same_site="none"` with `https_only=True` as well. This does not fix production, which still fails because the browser bundle hardcodes `https://backend.localhost/`. Verified: `/login/passkey/begin` now sets `session=…; samesite=none; secure`, the challenge survives to `/login/passkey/complete`, the CORS preflight returns the expected headers, and backend Ruff and pytest pass. No tests were generated. Attribution: `@Kseroten1` (Damian Klein, verified with `gh api user`).

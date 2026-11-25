@@ -9,13 +9,11 @@ const relativeUrlOrigin = 'http://frontend.invalid';
 
 export const backendApiInterceptor: HttpInterceptorFn = (request, next) => {
   const url = new URL(request.url, relativeUrlOrigin);
-  if (url.origin !== relativeUrlOrigin) {
-    return next(request.clone({ withCredentials: true }));
-  }
+  if (url.origin !== relativeUrlOrigin) return next(request);
   const path = url.pathname.startsWith(BACKEND_API_PREFIX)
     ? url.pathname
     : `${BACKEND_API_PREFIX}${url.pathname.slice(1)}`;
-  return next(request.clone({ url: `${path}${url.search}`, withCredentials: true }));
+  return next(request.clone({ url: `${path}${url.search}` }));
 };
 
 /** Keep the SSR rewrite at the backend so transfer-cache requests retain their /api/ URL. */
