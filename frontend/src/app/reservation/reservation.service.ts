@@ -10,7 +10,7 @@ export class ReservationService {
   private readonly auth = inject(AuthService);
 
   /** The user's reservations, newest first; empty until loaded and while signed out. */
-  readonly reservations = httpResource(() => (this.auth.signedIn() ? 'reservations/' : undefined), {
+  readonly reservations = httpResource(() => (this.auth.username() ? 'reservations/' : undefined), {
     parse: parseReservations,
     defaultValue: [],
   });
