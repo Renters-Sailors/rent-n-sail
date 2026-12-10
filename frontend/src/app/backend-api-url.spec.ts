@@ -14,7 +14,6 @@ describe('backendApiInterceptor', () => {
         provideHttpClientTesting(),
       ],
     });
-
     http = TestBed.inject(HttpClient);
     httpTestingController = TestBed.inject(HttpTestingController);
   });

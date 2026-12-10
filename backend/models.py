@@ -66,7 +66,7 @@ class Reservation(Base):
         ForeignKey(User.id, name="reservation_userId_fkey", ondelete="CASCADE"),
         index=True,
     )
-    equipmentId: Mapped[int] = mapped_column(ForeignKey("rental_equipment.id"))
+    equipmentId: Mapped[int] = mapped_column(ForeignKey(RentalEquipment.id))
     durationId: Mapped[RentalDuration] = mapped_column(
         Enum(
             RentalDuration,
