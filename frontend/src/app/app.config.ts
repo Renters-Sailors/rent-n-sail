@@ -16,7 +16,7 @@ import { rentalImageLoader } from './discover-rental-page/discover-rental-image-
 import { reservationsMockInterceptor } from './reservation/reservation.mock';
 import { filter, firstValueFrom } from 'rxjs';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { RentalEquipmentService } from './rental-equipment/rental-equipment.service';
+import { PublicDataService } from './public-data.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -34,13 +34,10 @@ export const appConfig: ApplicationConfig = {
       ]),
     ),
     provideClientHydration(),
-    // Every page uses the equipment list, and routes look items up in it synchronously. The app
-    // starts even when the list fails to load.
+    // Load public data before the first navigation. A failed request does not block startup.
     provideAppInitializer(() =>
       firstValueFrom(
-        toObservable(inject(RentalEquipmentService).all.isLoading).pipe(
-          filter((loading) => !loading),
-        ),
+        toObservable(inject(PublicDataService).isLoading).pipe(filter((loading) => !loading)),
       ),
     ),
   ],

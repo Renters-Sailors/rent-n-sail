@@ -1,5 +1,9 @@
 # AI usage docs
 
+## 2026-12-11 — Preload public data
+
+- AI assistance: OpenCode (GPT-6.2 Sol) consolidated rental equipment and opening hours in `PublicDataService` and made Angular wait for both requests before startup. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
 ## 2026-12-11 — Explain missing equipment 404 in Scalar
 
 - AI assistance: OpenCode (GPT-6.2 Sol) explained that FastAPI does not infer a documented 404 response from a raised `HTTPException`, so Scalar has no 404 example to display. Attribution: `@Buzeqq` (verified with `gh api user`).

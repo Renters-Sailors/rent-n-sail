@@ -6,10 +6,10 @@ import { ContactPageComponent } from './contact-page/contact-page.component';
 import { DiscoverRentalPageComponent } from './discover-rental-page/discover-rental-page.component';
 import { MyReservationsPageComponent } from './my-reservations-page/my-reservations-page.component';
 import { NotFoundPageComponent } from './not-found-page/not-found-page.component';
-import { RentalEquipmentService } from './rental-equipment/rental-equipment.service';
+import { PublicDataService } from './public-data.service';
 
 /** Equipment with the route's `:id`; the list is loaded before the first navigation. */
-const equipmentAt = (id: unknown) => inject(RentalEquipmentService).byId().get(Number(id));
+const equipmentAt = (id: unknown) => inject(PublicDataService).equipmentById().get(Number(id));
 
 /** Matches only ids of existing equipment; anything else falls through to the 404 page. */
 const equipmentExists: CanMatchFn = (_route, [id]) => equipmentAt(id?.path) !== undefined;

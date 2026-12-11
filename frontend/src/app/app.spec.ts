@@ -57,8 +57,9 @@ describe('App', () => {
     const request = httpMock.expectOne('rental_equipment');
     expect(request.request.method).toBe('GET');
     request.flush(mockData);
+    httpMock.expectOne('opening-hours').flush([]);
 
-    // The equipment list loads asynchronously.
+    // Public data loads asynchronously.
     await fixture.whenStable();
     fixture.detectChanges();
 
