@@ -10,7 +10,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
         - 'astral-sh/setup-uv@v10.3.2'
-        - 'pnpm/setup@v3.1.1'
+        - 'pnpm/setup@v3.2.0'
     '.github/workflows/reusable-database.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
@@ -21,6 +21,7 @@ workflows:
         - 'actions/github-script@v9.0.0'
         - 'oxc-project/oxfmt-action@v0.0.1'
         - 'pnpm/setup@v3.1.1'
+        - 'pnpm/setup@v3.2.0'
     '.github/workflows/stack.yml': []
 dependencies:
     'actions/checkout@v7.0.1':
@@ -51,5 +52,10 @@ dependencies:
     'pnpm/setup@v3.1.1':
         ref: 'v3.1.1'
         commit: 'sha1-a0881977cd8ea73b1ed212236c99ca10dcc80cf4'
+        owner_id: 21320719
+        repo_id: 1235693694
+    'pnpm/setup@v3.2.0':
+        ref: 'v3.2.0'
+        commit: 'sha1-731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1'
         owner_id: 21320719
         repo_id: 1235693694
