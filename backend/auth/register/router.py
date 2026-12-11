@@ -2,7 +2,7 @@ import logging
 import secrets
 from typing import Annotated
 
-from authtuna.helpers import create_session_and_set_cookie, get_remote_address
+from authtuna.helpers import create_session_and_set_cookie
 from authtuna.integrations import auth_service
 from fastapi import APIRouter, Header, HTTPException, Request, Response
 
@@ -74,7 +74,7 @@ async def register_complete(
             username=unique_username(username),
             email=f"{secrets.token_urlsafe(24)}@passkey.rent-n-sail.invalid",
             password=secrets.token_urlsafe(48),
-            ip_address=await get_remote_address(request),
+            ip_address=request.state.user_ip_address,
         )
     except Exception as error:
         logger.exception("Passkey registration signup failed", exc_info=error)

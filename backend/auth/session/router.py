@@ -3,7 +3,6 @@ from typing import Annotated
 from authtuna import settings
 from authtuna.core.database import User
 from authtuna.core.encryption import encryption_utils
-from authtuna.helpers import get_remote_address
 from authtuna.integrations import auth_service
 from authtuna.integrations.fastapi_integration import get_current_user_optional
 from fastapi import APIRouter, Depends, Request, Response
@@ -26,7 +25,7 @@ async def read_session(
     return SessionUser(username=display_name(user)) if user else None
 
 
-@router.delete("", status_code=204)
+@router.post("/sign-out", status_code=204)
 async def sign_out(request: Request, response: Response) -> None:
     session_token = request.cookies.get(settings.SESSION_TOKEN_NAME)
     session_data = (
@@ -34,7 +33,7 @@ async def sign_out(request: Request, response: Response) -> None:
     )
     if session_data and session_data.get("session"):
         await auth_service.sessions.terminate(
-            session_data["session"], await get_remote_address(request)
+            session_data["session"], request.state.user_ip_address
         )
     response.delete_cookie(
         settings.SESSION_TOKEN_NAME,

@@ -1,22 +1,18 @@
 import os
 
 from authtuna import init_app, init_settings
-from fastapi import APIRouter, FastAPI, Request
+from fastapi import APIRouter, FastAPI
 from scalar_fastapi import add_scalar_reference
 
 DEFAULT_FRONTEND_ORIGIN = "https://frontend.localhost"
 
-# Routes that write or clear the session cookie themselves. AuthTuna's middleware is skipped
-# for them so it doesn't append its own session_token header after the route's one.
-COOKIE_WRITING_ROUTES = {
-    ("POST", "/login/passkey/complete"),
-    ("POST", "/register/passkey/complete"),
-    ("DELETE", "/session"),
+# Routes that write or clear the session cookie themselves. AuthTuna's middleware skips them,
+# so it doesn't append its own session_token Set-Cookie after theirs.
+SESSION_COOKIE_ROUTES = {
+    "/login/passkey/complete",
+    "/register/passkey/complete",
+    "/session/sign-out",
 }
-
-
-def writes_session_cookie(request: Request) -> bool:
-    return (request.method, request.url.path) in COOKIE_WRITING_ROUTES
 
 
 auth_settings = init_settings(
@@ -50,7 +46,7 @@ from rental_equipment.router import router as rental_equipment_router  # noqa: I
 from reservation.router import router as reservation_router  # noqa: I001, E402
 
 app = FastAPI()
-init_app(app, session_middleware_kwargs={"public_routes": writes_session_cookie})
+init_app(app, session_middleware_kwargs={"public_routes": SESSION_COOKIE_ROUTES})
 api_router = APIRouter()
 
 app.include_router(api_router)

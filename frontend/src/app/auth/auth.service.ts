@@ -56,7 +56,7 @@ export class AuthService {
   }
 
   async signOut(): Promise<void> {
-    await this.api.delete<void>('session');
+    await this.api.post<void>('session/sign-out', null);
     this.user.set(null);
   }
 
