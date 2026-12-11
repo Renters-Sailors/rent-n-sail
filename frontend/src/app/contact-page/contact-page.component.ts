@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { OpeningHoursService } from '../opening-hours/opening-hours.service';
+import { PublicDataService } from '../public-data.service';
 import { weeklyHours } from './weekly-hours';
 
 @Component({
@@ -18,12 +18,10 @@ export class ContactPageComponent {
     email: 'hello@rent-n-sail.example',
   };
 
-  private readonly week = inject(OpeningHoursService).week;
-  /** Empty until the hours load; see `weeklyHours`. */
-  protected readonly openingHours = computed(() => {
-    const week = this.week.value();
-    return week ? weeklyHours(week) : [];
-  });
+  private readonly week = inject(PublicDataService).openingHours;
+  protected readonly openingHours = computed(() =>
+    this.week.hasValue() ? weeklyHours(this.week.value()) : [],
+  );
 
   protected readonly people = [
     {

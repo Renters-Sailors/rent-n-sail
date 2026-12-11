@@ -1,13 +1,5 @@
 import { CurrencyPipe, I18nPluralPipe, KeyValuePipe } from '@angular/common';
-import {
-  Component,
-  computed,
-  inject,
-  input,
-  linkedSignal,
-  numberAttribute,
-  resource,
-} from '@angular/core';
+import { Component, computed, inject, input, linkedSignal, numberAttribute } from '@angular/core';
 import {
   disabled,
   form,
@@ -27,7 +19,6 @@ import {
   RentalDuration,
   rentalDurations,
 } from '../rental-equipment/rental-equipment';
-import { RentalEquipmentService } from '../rental-equipment/rental-equipment.service';
 import { AuthService } from '../auth/auth.service';
 import { RentalImageComponent } from '../rental-equipment/rental-image/rental-image.component';
 import { ReservationService } from '../reservation/reservation.service';
@@ -38,7 +29,7 @@ import {
   weekdayName,
   widestHours,
 } from '../opening-hours/opening-hours';
-import { OpeningHoursService } from '../opening-hours/opening-hours.service';
+import { PublicDataService } from '../public-data.service';
 
 interface BookingModel {
   durationId: string;
@@ -88,23 +79,20 @@ export class BookingPageComponent {
   /** Route parameter `:id`, bound by `withComponentInputBinding`. */
   readonly id = input.required({ transform: numberAttribute });
 
-  private readonly equipment = inject(RentalEquipmentService);
-  protected readonly item = resource({
-    params: () => ({ id: this.id() }),
-    loader: ({ params }) => this.equipment.getById(params.id),
-  });
+  private readonly publicData = inject(PublicDataService);
+  protected readonly item = this.publicData.equipmentItem(this.id);
   private readonly auth = inject(AuthService);
   private readonly reservations = inject(ReservationService);
   private readonly router = inject(Router);
-  private readonly week = inject(OpeningHoursService).week;
+  private readonly week = this.publicData.openingHours;
 
   /**
    * Hours a booking can start in: the picked day's, or the whole week's until a date is
-   * picked. Null when closed, undefined until the hours load.
+   * picked. Null when closed, undefined when the hours are unavailable.
    */
   private hoursOn(date: Date | null): OpeningHours | null | undefined {
+    if (!this.week.hasValue()) return undefined;
     const week = this.week.value();
-    if (!week) return undefined;
     return date ? hoursOn(week, date) : widestHours(week);
   }
 
@@ -122,7 +110,7 @@ export class BookingPageComponent {
           : undefined;
       });
       // A full day has no start time to pick.
-      disabled(path.startTime, ({ valueOf }) => valueOf(path.durationId) === 'full-day');
+      disabled(path.startTime, { when: ({ valueOf }) => valueOf(path.durationId) === 'full-day' });
       required(path.startTime);
       // "HH:MM" strings compare correctly as text.
       // A closed day has no hours to check against; the date shows that error.

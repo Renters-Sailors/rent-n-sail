@@ -2,7 +2,7 @@ import { CurrencyPipe, I18nPluralPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
-import { RentalEquipmentService } from '../rental-equipment/rental-equipment.service';
+import { PublicDataService } from '../public-data.service';
 import { RentalImageComponent } from '../rental-equipment/rental-image/rental-image.component';
 import { Reservation } from '../reservation/reservation';
 import { ReservationService } from '../reservation/reservation.service';
@@ -16,7 +16,7 @@ import { agenda } from './agenda';
   templateUrl: './my-reservations-page.component.html',
 })
 export class MyReservationsPageComponent {
-  private readonly equipment = inject(RentalEquipmentService);
+  private readonly publicData = inject(PublicDataService);
   private readonly reservationService = inject(ReservationService);
   protected readonly reservations = this.reservationService.reservations;
 
@@ -25,7 +25,7 @@ export class MyReservationsPageComponent {
 
   /** The reservations by day; see `agenda`. */
   protected readonly days = computed(() =>
-    agenda(this.reservations.value(), this.equipment.byId()),
+    agenda(this.reservations.value(), this.publicData.equipmentById()),
   );
   // `i18nPlural` messages; `#` stands for the count. See `capacityNoun` for the keys.
   protected readonly hoursNoun = { '=1': '1 hour', other: '# hours' };
