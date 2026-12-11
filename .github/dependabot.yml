@@ -5,10 +5,9 @@ updates:
     schedule:
       interval: weekly
     groups:
-      angular:
+      frontend:
         patterns:
-          - '@angular/*'
-          - angular-eslint
+          - '*'
 
   - package-ecosystem: npm
     directory: /.github/actions/setup-vercel-cli
@@ -19,11 +18,22 @@ updates:
   # so dist/sdk.cjs is rebuilt with the lockfile.
 
   - package-ecosystem: uv
-    directories:
-      - /backend
-      - /database
+    directory: /backend
     schedule:
       interval: weekly
+    groups:
+      backend:
+        patterns:
+          - '*'
+
+  - package-ecosystem: uv
+    directory: /database
+    schedule:
+      interval: weekly
+    groups:
+      database:
+        patterns:
+          - '*'
 
   - package-ecosystem: github-actions
     directories:
@@ -32,3 +42,7 @@ updates:
       - /.github/actions/setup-vercel-cli
     schedule:
       interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - '*'
