@@ -72,9 +72,9 @@ jobs:
         run: pnpm exec eslint . --format gha
       - name: 🎨 Check formatting
         if: ${{ !cancelled() && env.BUILD_NEEDED == 'true' }}
-        uses: oxc-project/oxfmt-action@v0.0.1
-        with:
-          working-directory: frontend
+        working-directory: frontend
+        # language=bash
+        run: pnpm run format:check
       - name: 🧪 Run tests
         if: ${{ !cancelled() && env.BUILD_NEEDED == 'true' }}
         working-directory: frontend
