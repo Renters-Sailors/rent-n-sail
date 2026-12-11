@@ -7,7 +7,7 @@ runs:
     # already on PATH. Only the frontend build installs Node.js, because it must restore the exact
     # version locked by frontend/package.json.
     - name: ⚙️ Set up Vercel CLI
-      uses: pnpm/setup@v3.1.1
+      uses: pnpm/setup@v3.2.0
       with:
         working-directory: ${{ github.action_path }}
         # pnpm/setup turns an action-local lockfile into a rejected `../` glob; an absolute path is accepted.

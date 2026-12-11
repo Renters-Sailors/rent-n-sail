@@ -58,7 +58,7 @@ jobs:
           sparse-checkout: database
           persist-credentials: false
       - name: ⚙️ Set up uv and Python
-        uses: astral-sh/setup-uv@v10.3.2
+        uses: astral-sh/setup-uv@v10.4.2
         if: env.BUILD_NEEDED == 'true'
         env:
           # The project venv gets a managed Python 3.14; later uv commands reuse that venv.
