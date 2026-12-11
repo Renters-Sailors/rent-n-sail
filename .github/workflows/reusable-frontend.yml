@@ -75,6 +75,9 @@ jobs:
         uses: oxc-project/oxfmt-action@v0.0.1
         with:
           working-directory: frontend
+          # The action installs `latest` by default, which drifts from the pinned
+          # `oxfmt` in frontend/package.json and starts failing unrelated PRs.
+          version: 0.74.0
       - name: 🧪 Run tests
         if: ${{ !cancelled() && env.BUILD_NEEDED == 'true' }}
         working-directory: frontend

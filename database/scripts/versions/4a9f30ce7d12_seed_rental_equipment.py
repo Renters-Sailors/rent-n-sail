@@ -30,4 +30,3 @@ def upgrade() -> None:
 def downgrade() -> None:
     """Downgrade schema."""
     # Seeded rows may have been modified or referenced; do not delete user data.
-    pass
