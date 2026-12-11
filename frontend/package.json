@@ -39,7 +39,7 @@
     "eslint": "^10.13.0",
     "eslint-formatter-gha": "^2.0.1",
     "jsdom": "^30.0.0",
-    "oxfmt": "^0.74.0",
+    "oxfmt": "^0.82.0",
     "portless": "0.15.11",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.72.0",
