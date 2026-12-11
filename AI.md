@@ -1,5 +1,9 @@
 # AI usage docs
 
+## 2026-12-11 — Use Python 3.14 and 3.15 in backend CI
+
+- AI assistance: OpenCode (GPT-6.2 Sol) updated the Python matrix, project metadata, lockfile, and Ruff target on `feature/add-multiple-python-version-build` (PR #44). Attribution: `@Buzeqq` (verified with `gh api user`).
+
 ## 2026-12-11 — Test backend on Python 3.13 and 3.14
 
 - AI assistance: OpenCode (GPT-6.2 Sol) split backend checks into a Python 3.13/3.14 matrix, kept one Vercel deployment on 3.14, and preserved the `⚙️ Backend / Deployment` check required by the active `main` ruleset. Updated the Python range, uv lockfile, and Ruff target, and reordered two passkey type declarations for Python 3.13. Verified locked installs, Ruff, pytest, and importing the FastAPI app on both versions. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
