@@ -29,3 +29,7 @@ class RentalEquipmentResponse(BaseModel):
     slug: str
     width: int
     height: int
+
+
+class EquipmentNotFound(BaseModel):
+    detail: str = "Equipment not found"

@@ -1,5 +1,15 @@
 # AI usage docs
 
+## 2026-12-11 — Explain missing equipment 404 in Scalar
+
+- AI assistance: OpenCode (GPT-6.2 Sol) explained that FastAPI does not infer a documented 404 response from a raised `HTTPException`, so Scalar has no 404 example to display. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Explained alternatives for declaring the response with a Pydantic model, sharing response metadata, or customizing OpenAPI. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Added a Pydantic model for the equipment lookup's OpenAPI 404 response. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Gave the route's `responses` mapping an explicit key type and reused one error message for the OpenAPI example and runtime 404. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Declared the 404 detail as a single allowed value in OpenAPI and reused that value at runtime. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Shared the equipment lookup's HTTP status between its OpenAPI response and runtime exception. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Fixed a reproduced HTTP 500 by reading the default error detail from a Pydantic model instance. Attribution: `@Buzeqq` (verified with `gh api user`).
+
 ## 2026-11-17 — Verify equipment migration locally
 
 - AI assistance: OpenCode (GPT-6.1 Terra) applied the migration chain to a temporary database in the local PostgreSQL container, checked the 15 seeded rows and ID sequence, and verified downgrade/re-upgrade preserves an edited row. The temporary database was removed. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
