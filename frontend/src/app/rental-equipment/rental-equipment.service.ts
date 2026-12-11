@@ -1,25 +1,37 @@
-import { computed, Service, resourceFromSnapshots, ResourceSnapshot, Signal } from '@angular/core';
-import { RentalEquipment } from './rental-equipment';
-import { httpResource } from '@angular/common/http';
+import {httpResource} from '@angular/common/http';
+import {computed, resourceFromSnapshots, ResourceSnapshot, Service, Signal} from '@angular/core';
+import {RentalEquipment} from './rental-equipment';
 
+/**
+ * All rental equipment, loaded once before the app starts (see `app.config.ts`) and shared by
+ * every page. The list is the cache: reloading it refreshes every item.
+ */
 @Service()
 export class RentalEquipmentService {
-  /** All rental equipment; empty until loaded. */
-  readonly equipmentResource = httpResource<readonly RentalEquipment[]>(() => 'rental_equipment');
-  /** All rental equipment by id, for lists that look up many items at once; empty until loaded. */
+  /** All rental equipment; `reload()` refreshes the whole cache. */
+  readonly all = httpResource<readonly RentalEquipment[]>(() => 'rental_equipment', {
+    defaultValue: [],
+  });
+
+  /** All rental equipment by id; empty while the list has an error. */
   readonly byId = computed(
-    () => new Map((this.equipmentResource.value() ?? []).map((item) => [item.id, item])),
+    () => new Map((this.all.hasValue() ? this.all.value() : []).map((item) => [item.id, item])),
   );
 
-  /** One item, or undefined when no item has that id. */
-  public getById(id: number | Signal<number>) {
-    const derived = computed<ResourceSnapshot<RentalEquipment | undefined>>(() => {
-      const source = this.equipmentResource.snapshot();
-      if (source.status === 'error') return source;
-      const currentId = typeof id === 'function' ? id() : id;
-      return { status: source.status, value: source.value?.find((e) => e.id === currentId) };
+  /** One item from the list, undefined when no item has that id; `reload()` reloads the list. */
+  item(id: Signal<number>) {
+    const snapshot = computed<ResourceSnapshot<RentalEquipment | undefined>>(() => {
+      const list = this.all.snapshot();
+      return list.status === 'error'
+        ? list
+        : {
+          status: list.status,
+          value: this.byId().get(id())
+        };
     });
-
-    return resourceFromSnapshots(derived);
+    return {
+      ...resourceFromSnapshots(snapshot),
+      reload: () => this.all.reload()
+    };
   }
 }

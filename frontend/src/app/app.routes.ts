@@ -8,9 +8,11 @@ import { MyReservationsPageComponent } from './my-reservations-page/my-reservati
 import { NotFoundPageComponent } from './not-found-page/not-found-page.component';
 import { RentalEquipmentService } from './rental-equipment/rental-equipment.service';
 
+/** Equipment with the route's `:id`; the list is loaded before the first navigation. */
+const equipmentAt = (id: unknown) => inject(RentalEquipmentService).byId().get(Number(id));
+
 /** Matches only ids of existing equipment; anything else falls through to the 404 page. */
-const equipmentExists: CanMatchFn = async (_route, [id]) =>
-  inject(RentalEquipmentService).getById(Number(id?.path)) !== undefined;
+const equipmentExists: CanMatchFn = (_route, [id]) => equipmentAt(id?.path) !== undefined;
 
 export const routes: Routes = [
   {
@@ -35,8 +37,8 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
-        redirectTo: async ({ params }) => {
-          const item = inject(RentalEquipmentService).getById(Number(params['id'])).value();
+        redirectTo: ({ params }) => {
+          const item = equipmentAt(params['id']);
           return item ? `/${item.id}/${item.slug}` : '/';
         },
       },
@@ -46,10 +48,7 @@ export const routes: Routes = [
     path: ':id/:slug',
     canMatch: [equipmentExists],
     component: BookingPageComponent,
-    title: async ({ params }) => {
-      const item = inject(RentalEquipmentService).getById(Number(params['id'])).value();
-      return `Book ${item?.name ?? 'equipment'} — Rent'n'Sail`;
-    },
+    title: ({ params }) => `Book ${equipmentAt(params['id'])?.name ?? 'equipment'} — Rent'n'Sail`,
   },
   { path: '**', component: NotFoundPageComponent, title: "Page not found — Rent'n'Sail" },
 ];

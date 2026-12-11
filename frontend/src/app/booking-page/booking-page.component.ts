@@ -81,7 +81,7 @@ export class BookingPageComponent {
   readonly id = input.required({ transform: numberAttribute });
 
   private readonly equipmentService = inject(RentalEquipmentService);
-  protected readonly item = this.equipmentService.getById(this.id);
+  protected readonly item = this.equipmentService.item(this.id);
   private readonly auth = inject(AuthService);
   private readonly reservations = inject(ReservationService);
   private readonly router = inject(Router);

@@ -19,5 +19,5 @@ export class RentalImageComponent {
   readonly sizes = input('100vw');
 
   private readonly equipmentService = inject(RentalEquipmentService);
-  protected readonly item = this.equipmentService.getById(this.id);
+  protected readonly item = this.equipmentService.item(this.id);
 }

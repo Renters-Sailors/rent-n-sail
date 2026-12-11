@@ -1,4 +1,4 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from sqlalchemy import select
 
 from database import AsyncDbSession
@@ -11,10 +11,12 @@ router = APIRouter(prefix="/rental_equipment")
 @router.get("/{equipment_id}")
 async def get_equipment_by_id(
     equipment_id: int, session: AsyncDbSession
-) -> RentalEquipmentResponse | None:
-    """Get an equipment by id."""
+) -> RentalEquipmentResponse:
+    """Get an equipment by id, or 404 when there is none."""
     equipment = await session.get(RentalEquipment, equipment_id)
-    return RentalEquipmentResponse.model_validate(equipment) if equipment else None
+    if equipment is None:
+        raise HTTPException(404, "Rental equipment not found.")
+    return RentalEquipmentResponse.model_validate(equipment)
 
 
 @router.get("")

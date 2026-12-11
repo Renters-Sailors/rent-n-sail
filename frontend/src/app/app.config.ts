@@ -1,5 +1,12 @@
 import { IMAGE_CONFIG, IMAGE_LOADER } from '@angular/common';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { filter, firstValueFrom } from 'rxjs';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter, RouteReuseStrategy, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
@@ -9,6 +16,7 @@ import { transientRetryInterceptor } from './api/transient-retry.interceptor';
 import { backendApiInterceptor } from './backend-api-url';
 import { rentalImageLoader } from './discover-rental-page/discover-rental-image-loader';
 import { reservationsMockInterceptor } from './reservation/reservation.mock';
+import { RentalEquipmentService } from './rental-equipment/rental-equipment.service';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -26,5 +34,14 @@ export const appConfig: ApplicationConfig = {
       ]),
     ),
     provideClientHydration(),
+    // Every page uses the equipment list, and routes look items up in it synchronously. The app
+    // starts even when the list fails to load.
+    provideAppInitializer(() =>
+      firstValueFrom(
+        toObservable(inject(RentalEquipmentService).all.isLoading).pipe(
+          filter((loading) => !loading),
+        ),
+      ),
+    ),
   ],
 };
