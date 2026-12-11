@@ -25,6 +25,9 @@
 ## 2026-11-17 — Address rental equipment PR review
 
 - AI assistance: OpenCode (GPT-6.1 Terra) addressed PR #39 review comments by exposing a single reactive item resource to the booking and rental image templates. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+## 2026-12-11 — Configure Dependabot
+
+- AI assistance: OpenCode (GPT-6.2 Sol) added weekly Dependabot updates for the frontend and Vercel CLI pnpm projects, the backend and database uv projects, and GitHub Actions. Angular updates are grouped, and the bundled provider SDKs remain a manual update so their checked-in bundle is rebuilt. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
 
 ## 2026-11-07 — Keep Alembic autogenerate from dropping AuthTuna tables
 
