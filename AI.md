@@ -1,5 +1,17 @@
 # AI usage docs
 
+## 2026-12-11 — Find GitHub PR annotations for Oxfmt
+
+- AI assistance: OpenCode (GPT-6.2 Sol) researched GitHub Actions options for reporting Oxfmt changes on pull requests. The official Oxfmt action listed two files in frontend check run 149991970902, but GitHub recorded only a generic exit-code annotation. Local checks verified that the locked Oxfmt 0.74.0 with `--list-different` exits 0 on clean files, 1 with a filename list for formatting differences, and 2 for a parse error. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
+## 2026-12-11 — Group Dependabot version updates by component
+
+- AI assistance: OpenCode (GPT-6.2 Sol) replaced the Angular-only group with catch-all groups for the frontend, backend, database, and GitHub Actions. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
+## 2026-12-11 — Investigate Dependabot rebase comment on PR #61
+
+- AI assistance: OpenCode (GPT-6.2 Sol) checked the PR timeline, the commenter's repository permissions, the branch comparison, and Dependabot Actions runs. The documented `@dependabot rebase` command had no acknowledgment or visible update run for PR #61; the underlying reason could not be verified. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
 ## 2026-12-11 — Diagnose frontend deployment workflow failure
 
 - AI assistance: OpenCode (GPT-6.2 Sol) traced GitHub Actions run 48787544676 to a formatter version mismatch and verified that both flagged Angular templates pass Oxfmt 0.74.0 and fail 0.82.0. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
