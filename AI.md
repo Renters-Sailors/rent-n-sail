@@ -1,5 +1,40 @@
 # AI usage docs
 
+## 2026-12-11 — Preload public data
+
+- AI assistance: OpenCode (GPT-6.2 Sol) consolidated rental equipment and opening hours in `PublicDataService` and made Angular wait for both requests before startup. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Fixed `equipmentItem()` to preserve the resource prototype and its `hasValue()` method while still reloading the equipment list. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Carried the fix onto `fix/equipment-item-has-value` based on `main` after PR #39 merged. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
+## 2026-12-11 — Explain missing equipment 404 in Scalar
+
+- AI assistance: OpenCode (GPT-6.2 Sol) explained that FastAPI does not infer a documented 404 response from a raised `HTTPException`, so Scalar has no 404 example to display. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Explained alternatives for declaring the response with a Pydantic model, sharing response metadata, or customizing OpenAPI. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Added a Pydantic model for the equipment lookup's OpenAPI 404 response. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Gave the route's `responses` mapping an explicit key type and reused one error message for the OpenAPI example and runtime 404. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Declared the 404 detail as a single allowed value in OpenAPI and reused that value at runtime. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Shared the equipment lookup's HTTP status between its OpenAPI response and runtime exception. Attribution: `@Buzeqq` (verified with `gh api user`).
+- Follow-up: Fixed a reproduced HTTP 500 by reading the default error detail from a Pydantic model instance. Attribution: `@Buzeqq` (verified with `gh api user`).
+
+## 2026-11-17 — Verify equipment migration locally
+
+- AI assistance: OpenCode (GPT-6.1 Terra) applied the migration chain to a temporary database in the local PostgreSQL container, checked the 15 seeded rows and ID sequence, and verified downgrade/re-upgrade preserves an edited row. The temporary database was removed. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
+## 2026-11-17 — Seed rental equipment in migrations
+
+- AI assistance: OpenCode (GPT-6.1 Terra) added a migration to apply the existing rental equipment seed without overwriting existing IDs and advance its ID sequence. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
+## 2026-11-17 — Investigate empty equipment preview
+
+- AI assistance: OpenCode (GPT-6.1 Terra) reproduced an empty equipment list through PR #39's preview API and traced the likely cause to the schema migration creating the table without applying the separate equipment seed SQL. No database changes were made. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
+## 2026-11-17 — Address rental equipment PR review
+
+- AI assistance: OpenCode (GPT-6.1 Terra) addressed PR #39 review comments by exposing a single reactive item resource to the booking and rental image templates. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+## 2026-12-11 — Configure Dependabot
+
+- AI assistance: OpenCode (GPT-6.2 Sol) added weekly Dependabot updates for the frontend and Vercel CLI pnpm projects, the backend and database uv projects, and GitHub Actions. Angular updates are grouped, and the bundled provider SDKs remain a manual update so their checked-in bundle is rebuilt. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
 ## 2026-11-25 — Fix reservations following the previous account after switching users
 
 - AI assistance: OpenCode (Big Pickle) diagnosed the preview bug where signing out and back in as another passkey user showed the previous user's reservations and eventually produced 401s on `/api/reservations/`. AuthTuna's `DatabaseSessionMiddleware` appends a rotated `session_token` `Set-Cookie` after the handler, overwriting the cookie written by sign-in/registration and restoring the one cleared by sign-out. Because AuthTuna trusts the token from the DB for up to 10 seconds, the stale account stayed visible briefly before the token was rejected. The new `RouteSessionCookieMiddleware` (added after `init_app`) drops that duplicate and keeps the route's header; ordinary requests still receive the middleware's rotation. `ReservationService` now keys its `httpResource` on `AuthService.username()` instead of the `signedIn` boolean, so switching accounts also triggers a fresh request. No new tests were generated. Verification: backend Ruff check/format and pytest passed, frontend ESLint/oxfmt/`ng test` (10 passed)/`ng build` passed, and a one-off TestClient check confirmed the route's cookie survives while a response without a route cookie is untouched. Attribution: `@Kseroten1` (Damian Klein, verified with `gh api user`).
@@ -42,6 +77,22 @@
 ## 2026-11-07 — Fix Scalar schema loading behind the frontend proxy
 
 - AI assistance: OpenCode (GPT-6.1 Terra) traced Scalar's production loading error to its root-relative schema URL, which bypassed the frontend's `/api` proxy, and configured a relative schema URL for proxied and direct backend access. Attribution: `@Buzeqq` (verified with `gh api user`).
+
+## 2026-11-07 — Explain flushing mock equipment data
+
+- AI assistance: OpenCode (GPT-6.1 Terra) reproduced the frontend test timeout and identified the unflushed equipment request and unused mock data. Attribution: `@Buzeqq` (verified with `gh api user`).
+
+## 2026-11-07 — Investigate frontend test timeout
+
+- AI assistance: OpenCode (GPT-6.1 Terra) reproduced the app test timeout and investigated its unresolved HTTP resource and test backend setup. Attribution: `@Buzeqq` (verified with `gh api user`).
+
+## 2026-11-07 — Explain JSON-only price aliases
+
+- AI assistance: OpenCode (GPT-6.1 Terra) explained Pydantic serialization aliases for rental equipment price fields. Attribution: `@Buzeqq` (verified with `gh api user`).
+
+## 2026-11-07 — Explain reactive rental image lookup
+
+- AI assistance: OpenCode (GPT-6.1 Terra) explained deriving a rental item with a computed signal and using the existing HTTP resource's loading and error states. Attribution: `@Buzeqq` (verified with `gh api user`).
 
 ## 2026-11-09 — POST /reservations 500
 

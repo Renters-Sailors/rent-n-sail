@@ -1,7 +1,7 @@
 """create reservation
 
 Revision ID: 30c3343863cc
-Revises: 5c87747ecb14
+Revises: 4a9f30ce7d12
 Create Date: 2026-11-17 20:03:19.133018
 
 """
@@ -13,7 +13,7 @@ from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = "30c3343863cc"
-down_revision: str | Sequence[str] | None = "5c87747ecb14"
+down_revision: str | Sequence[str] | None = "4a9f30ce7d12"
 branch_labels: str | Sequence[str] | None = None
 depends_on: str | Sequence[str] | None = None
 

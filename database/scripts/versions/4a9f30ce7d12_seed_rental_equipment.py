@@ -1,8 +1,7 @@
-"""seed rental equipment
+"""Seed rental equipment.
 
 Revision ID: 4a9f30ce7d12
-Revises: 30c3343863cc
-
+Revises: 5c87747ecb14
 """
 
 from pathlib import Path
@@ -11,7 +10,7 @@ from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = "4a9f30ce7d12"
-down_revision: str = "30c3343863cc"
+down_revision: str = "5c87747ecb14"
 branch_labels: str | None = None
 depends_on: str | None = None
 
@@ -31,3 +30,4 @@ def upgrade() -> None:
 def downgrade() -> None:
     """Downgrade schema."""
     # Seeded rows may have been modified or referenced; do not delete user data.
+    pass
