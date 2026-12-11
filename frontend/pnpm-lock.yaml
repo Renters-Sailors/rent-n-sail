@@ -240,8 +240,8 @@ importers:
         specifier: ^0.74.0
         version: 0.74.0
       portless:
-        specifier: 0.15.11
-        version: 0.15.11
+        specifier: 0.19.0
+        version: 0.19.0
       typescript:
         specifier: ~6.0.2
         version: 6.0.3
@@ -2781,8 +2781,8 @@ packages:
     resolution: {integrity: sha512-vv7l/mM7B9WgrhDaudIqv1x6v4LOBRYYmpWGdWushhpbCmVHp11sUB2v4hj1CAeTGXVxuZFz6xOU1RalAiPKfQ==}
     engines: {node: '>=20.x'}
 
-  portless@0.15.11:
-    resolution: {integrity: sha512-2qjRJ0CG3zPOJ3mUVPdEZjivd7KV/ldiUwhYGI0fdxPVKDjv77GFVmioLQFWoDqNz5paG+4yk+Tibmgtil3Otg==}
+  portless@0.19.0:
+    resolution: {integrity: sha512-jZA0QywbnspCb6oer17k1HGKUfzT35eWnSSWvBD7bpO9d4UQkJZ6rnjzHrmocFGC/pdi5rn4rdzPjXeDoT9Jig==}
     engines: {node: '>=24'}
     os: [darwin, linux, win32]
     hasBin: true
@@ -5583,7 +5583,7 @@ snapshots:
     optionalDependencies:
       '@napi-rs/nice': 1.1.1
 
-  portless@0.15.11: {}
+  portless@0.19.0: {}
 
   postcss-media-query-parser@0.2.3: {}
 
