@@ -33,9 +33,8 @@ export class PublicDataService {
             value: this.equipmentById().get(id()),
           };
     });
-    return {
-      ...resourceFromSnapshots(snapshot),
+    return Object.assign(resourceFromSnapshots(snapshot), {
       reload: () => this.equipment.reload(),
-    };
+    });
   }
 }

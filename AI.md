@@ -3,6 +3,8 @@
 ## 2026-12-11 — Preload public data
 
 - AI assistance: OpenCode (GPT-6.2 Sol) consolidated rental equipment and opening hours in `PublicDataService` and made Angular wait for both requests before startup. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Fixed `equipmentItem()` to preserve the resource prototype and its `hasValue()` method while still reloading the equipment list. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Carried the fix onto `fix/equipment-item-has-value` based on `main` after PR #39 merged. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
 
 ## 2026-12-11 — Explain missing equipment 404 in Scalar
 
