@@ -1,5 +1,9 @@
 # AI usage docs
 
+## 2026-12-11 — Diagnose frontend deployment workflow failure
+
+- AI assistance: OpenCode (GPT-6.2 Sol) traced GitHub Actions run 48787544676 to a formatter version mismatch and verified that both flagged Angular templates pass Oxfmt 0.74.0 and fail 0.82.0. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
 ## 2026-12-11 — Preload public data
 
 - AI assistance: OpenCode (GPT-6.2 Sol) consolidated rental equipment and opening hours in `PublicDataService` and made Angular wait for both requests before startup. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
