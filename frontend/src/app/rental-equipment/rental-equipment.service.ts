@@ -1,4 +1,11 @@
-import { computed, Service, resourceFromSnapshots, ResourceSnapshot, Signal } from '@angular/core';
+import {
+  computed,
+  Service,
+  resourceFromSnapshots,
+  ResourceSnapshot,
+  Signal,
+  isSignal,
+} from '@angular/core';
 import { RentalEquipment } from './rental-equipment';
 import { httpResource } from '@angular/common/http';
 
@@ -16,8 +23,11 @@ export class RentalEquipmentService {
     const derived = computed<ResourceSnapshot<RentalEquipment | undefined>>(() => {
       const source = this.equipmentResource.snapshot();
       if (source.status === 'error') return source;
-      const currentId = typeof id === 'function' ? id() : id;
-      return { status: source.status, value: source.value?.find((e) => e.id === currentId) };
+      const currentId = isSignal(id) ? id() : id;
+      return {
+        status: source.status,
+        value: new Map(source.value?.map((item) => [item.id, item])).get(currentId),
+      };
     });
 
     return resourceFromSnapshots(derived);
