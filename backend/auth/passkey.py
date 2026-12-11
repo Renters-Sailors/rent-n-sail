@@ -4,25 +4,25 @@ from authtuna.core.database import PasskeyCredential
 from authtuna.integrations import auth_service
 
 
-class PasskeyAssertion(TypedDict):
-    id: str
-    response: AssertionAuthenticatorResult
-
-
 class AssertionAuthenticatorResult(TypedDict):
     authenticatorData: str
     clientDataJSON: str
     signature: str
 
 
-class PasskeyAttestation(TypedDict):
-    response: AttestationAuthenticatorResult
+class PasskeyAssertion(TypedDict):
+    id: str
+    response: AssertionAuthenticatorResult
 
 
 class AttestationAuthenticatorResult(TypedDict):
     attestationObject: str
     clientDataJSON: str
     transports: NotRequired[list[str]]
+
+
+class PasskeyAttestation(TypedDict):
+    response: AttestationAuthenticatorResult
 
 
 # don't change anything below, unless you want to break the auth flow
