@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../auth/auth.service';
 import { PublicDataService } from '../public-data.service';
 import { RentalImageComponent } from '../rental-equipment/rental-image/rental-image.component';
+import { cancellationCutoffDays } from '../reservation/cancellation';
 import { Reservation } from '../reservation/reservation';
 import { ReservationService } from '../reservation/reservation.service';
 import { agenda } from './agenda';
@@ -22,6 +23,14 @@ export class MyReservationsPageComponent {
 
   /** Ids of reservations whose cancellation is in flight. */
   protected readonly cancelling = signal<ReadonlySet<Reservation['id']>>(new Set());
+  /** Why the last cancellation failed, if it did. */
+  protected readonly cancelError = signal<string | null>(null);
+
+  /** Whether the cancellation cutoff still allows cancelling this reservation. */
+  protected cancellable(reservation: Reservation): boolean {
+    const cutoff = Temporal.Now.plainDateISO().add({ days: cancellationCutoffDays });
+    return Temporal.PlainDate.compare(reservation.date, cutoff) >= 0;
+  }
 
   /** The reservations by day; see `agenda`. */
   protected readonly days = computed(() =>
@@ -37,9 +46,12 @@ export class MyReservationsPageComponent {
     if (!confirm(`Cancel your ${name} reservation?`)) {
       return;
     }
+    this.cancelError.set(null);
     this.cancelling.update((ids) => new Set(ids).add(id));
     try {
       await this.reservationService.cancel(id);
+    } catch {
+      this.cancelError.set('This reservation can no longer be cancelled.');
     } finally {
       this.cancelling.update((ids) => {
         const next = new Set(ids);

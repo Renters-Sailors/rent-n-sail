@@ -10,6 +10,10 @@
     </p>
   </header>
 
+  @if (cancelError(); as cancelError) {
+    <p class="status" role="alert">{{ cancelError }}</p>
+  }
+
   @if (reservations.isLoading() && !days().length) {
     <p class="status" role="status">Loading reservations…</p>
   } @else {
@@ -45,16 +49,18 @@
                 }
               </p>
               <p class="total">{{ reservation.total | currency: 'USD' }}</p>
-              <button
-                type="button"
-                class="cancel"
-                title="Cancel reservation"
-                [attr.aria-label]="'Cancel ' + booking.item.name + ' reservation'"
-                [disabled]="cancelling().has(reservation.id)"
-                (click)="cancel(reservation.id, booking.item.name)"
-              >
-                <span class="material-symbols-outlined" aria-hidden="true">event_busy</span>
-              </button>
+              @if (cancellable(reservation)) {
+                <button
+                  type="button"
+                  class="cancel"
+                  title="Cancel reservation"
+                  [attr.aria-label]="'Cancel ' + booking.item.name + ' reservation'"
+                  [disabled]="cancelling().has(reservation.id)"
+                  (click)="cancel(reservation.id, booking.item.name)"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">event_busy</span>
+                </button>
+              }
             </li>
           }
         </ol>

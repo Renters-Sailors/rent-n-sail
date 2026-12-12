@@ -1,4 +1,4 @@
-from datetime import date
+import datetime
 from typing import Annotated
 
 from authtuna.core.database import User
@@ -8,6 +8,7 @@ from sqlalchemy import select
 
 from database import AsyncDbSession
 from models import RentalDuration, RentalEquipment, Reservation
+from reservation.cancellation import CANCELLATION_CUTOFF_DAYS
 from reservation.schemas import ReservationCreate, ReservationResponse
 
 router = APIRouter(prefix="/reservations", tags=["reservations"])
@@ -81,10 +82,15 @@ async def cancel_reservation(
             detail="Reservation not found",
         )
 
-    if reservation.date < date.today():
+    if reservation.date < datetime.date.today() + datetime.timedelta(
+        days=CANCELLATION_CUTOFF_DAYS
+    ):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
-            detail="Past reservations cannot be cancelled",
+            detail=(
+                "Reservations cannot be cancelled less than "
+                f"{CANCELLATION_CUTOFF_DAYS} day(s) before the reservation day"
+            ),
         )
 
     await session.delete(reservation)
