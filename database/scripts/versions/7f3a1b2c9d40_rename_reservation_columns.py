@@ -26,7 +26,10 @@ def upgrade() -> None:
     op.execute('ALTER INDEX "ix_reservation_userId" RENAME TO "ix_reservation_user_id"')
     op.create_check_constraint("ck_reservation_quantity", "reservation", "quantity > 0")
     op.create_index(
-        op.f("ix_reservation_equipment_id"), "reservation", ["equipment_id"], unique=False
+        op.f("ix_reservation_equipment_id"),
+        "reservation",
+        ["equipment_id"],
+        unique=False,
     )
 
 
