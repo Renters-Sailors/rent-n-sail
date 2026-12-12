@@ -147,16 +147,15 @@ export class BookingPageComponent {
     const { durationId, date, startTime, quantity } = this.booking();
     if (!date || !(await this.auth.ensureSignedIn('Sign in to book'))) return;
     await this.reservations.save({
-      equipmentId: this.id(),
-      durationId,
+      equipment_id: this.id(),
+      duration: durationId,
       // Date inputs report the picked day at UTC midnight.
       date: Temporal.Instant.fromEpochMilliseconds(date.getTime())
         .toZonedDateTimeISO('UTC')
         .toPlainDate(),
       // A full day has no start time; its field is disabled.
-      startTime: this.bookingForm.startTime().disabled() ? null : startTime,
+      start_time: this.bookingForm.startTime().disabled() ? null : startTime,
       quantity,
-      total: this.total(),
     });
     await this.router.navigateByUrl('/reservations');
   }

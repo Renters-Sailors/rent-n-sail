@@ -21,11 +21,11 @@ export interface BookingDay {
 const soonestFirst = (a: Reservation, b: Reservation): number =>
   Temporal.PlainDate.compare(a.date, b.date) ||
   // Full days have no start time, so they come first.
-  (a.startTime ?? '').localeCompare(b.startTime ?? '');
+  (a.start_time ?? '').localeCompare(b.start_time ?? '');
 
 const bookingOf = (reservation: Reservation, item: RentalEquipment): Booking => {
-  const { hours } = rentalDurations[reservation.durationId];
-  const { startTime } = reservation;
+  const { hours } = rentalDurations[reservation.duration];
+  const { start_time: startTime } = reservation;
   const endTime =
     startTime &&
     Temporal.PlainTime.from(startTime).add({ hours }).toString({ smallestUnit: 'minute' });
@@ -43,7 +43,7 @@ export const agenda = (
   // Sorted before grouping, so both the days and each day's bookings come out in order.
   const days = new Map<string, BookingDay>();
   for (const reservation of reservations.toSorted(soonestFirst)) {
-    const item = equipment.get(reservation.equipmentId);
+    const item = equipment.get(reservation.equipment_id);
     if (!item) continue;
     const key = reservation.date.toString();
     const label = reservation.date.toLocaleString('en-US', { dateStyle: 'full' });

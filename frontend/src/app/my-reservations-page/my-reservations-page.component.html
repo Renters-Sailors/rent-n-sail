@@ -10,6 +10,10 @@
     </p>
   </header>
 
+  @if (cancelError(); as cancelError) {
+    <p class="status" role="alert">{{ cancelError }}</p>
+  }
+
   @if (reservations.isLoading() && !days().length) {
     <p class="status" role="status">Loading reservations…</p>
   } @else {
@@ -23,7 +27,7 @@
             @let reservation = booking.reservation;
             <li>
               <p class="time">
-                @if (reservation.startTime; as startTime) {
+                @if (reservation.start_time; as startTime) {
                   <span>
                     <time>{{ startTime }}</time> – <time>{{ booking.endTime }}</time>
                   </span>
@@ -45,16 +49,28 @@
                 }
               </p>
               <p class="total">{{ reservation.total | currency: 'USD' }}</p>
-              <button
-                type="button"
-                class="cancel"
-                title="Cancel reservation"
-                [attr.aria-label]="'Cancel ' + booking.item.name + ' reservation'"
-                [disabled]="cancelling().has(reservation.id)"
-                (click)="cancel(reservation.id, booking.item.name)"
-              >
-                <span class="material-symbols-outlined" aria-hidden="true">event_busy</span>
-              </button>
+              @let cutoff = !cancellable(reservation);
+              <span class="cancel-wrap" [class.is-closed]="cutoff">
+                <button
+                  type="button"
+                  class="cancel"
+                  [title]="cutoff ? null : 'Cancel reservation'"
+                  [attr.aria-label]="
+                    cutoff
+                      ? 'Cancellation closed for ' + booking.item.name
+                      : 'Cancel ' + booking.item.name + ' reservation'
+                  "
+                  [disabled]="cutoff || cancelling().has(reservation.id)"
+                  (click)="cancel(reservation.id, booking.item.name)"
+                >
+                  <span class="material-symbols-outlined" aria-hidden="true">event_busy</span>
+                </button>
+                @if (cutoff) {
+                  <span class="cancel-hint" role="tooltip">
+                    Cancelling closes {{ cancellationCutoffDays }} day(s) before the reservation.
+                  </span>
+                }
+              </span>
             </li>
           }
         </ol>

@@ -13,7 +13,6 @@ import { provideClientHydration } from '@angular/platform-browser';
 import { transientRetryInterceptor } from './api/transient-retry.interceptor';
 import { backendApiInterceptor } from './backend-api-url';
 import { rentalImageLoader } from './discover-rental-page/discover-rental-image-loader';
-import { reservationsMockInterceptor } from './reservation/reservation.mock';
 import { filter, firstValueFrom } from 'rxjs';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { PublicDataService } from './public-data.service';
@@ -25,14 +24,7 @@ export const appConfig: ApplicationConfig = {
     { provide: RouteReuseStrategy, useClass: KeepAliveRouteReuseStrategy },
     { provide: IMAGE_LOADER, useValue: rentalImageLoader },
     { provide: IMAGE_CONFIG, useValue: { breakpoints: [640, 960, 1440] } },
-    provideHttpClient(
-      withInterceptors([
-        transientRetryInterceptor,
-        backendApiInterceptor,
-        // Sees URLs after `backendApiInterceptor` adds the /api/ prefix.
-        reservationsMockInterceptor,
-      ]),
-    ),
+    provideHttpClient(withInterceptors([transientRetryInterceptor, backendApiInterceptor])),
     provideClientHydration(),
     // Load public data before the first navigation. A failed request does not block startup.
     provideAppInitializer(() =>
