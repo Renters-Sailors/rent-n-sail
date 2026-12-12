@@ -360,7 +360,7 @@ function createProviders({ core, exec, env = process.env }) {
     if (response.status !== 200 || (await response.json()).status !== 'ok') {
       throw new Error(`Health check failed for ${healthPath} (HTTP ${response.status}).`);
     }
-    core.info(`Backend health check passed: ${healthUrl} (HTTP ${response.status}, status: ok).`);
+    core.info(`Component health check passed: ${healthUrl} (HTTP ${response.status}, status: ok).`);
 
      // The CLI waits for READY.
     return pointServiceAlias(deploymentUrl);
