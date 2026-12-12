@@ -1,5 +1,9 @@
 # AI usage docs
 
+## 2026-12-12 — Run component CI when GitHub configuration changes
+
+- AI assistance: OpenCode (GPT-6.2 Sol) updated the shared component change detector so changes under `.github/` trigger backend, frontend, and database jobs. Verified workflow-only changes, component changes, unrelated changes, and the manual override against the action's jq expressions. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
 ## 2026-12-12 — Fix backend integration tests in CI
 
 - AI assistance: OpenCode (GPT-6.2 Sol) reproduced PR #72's `FileNotFoundError` with the backend-only sparse checkout. Updated the reusable backend workflow to check out `database/` for the migrations and invoke `python -m pytest` so `main` is importable. All four tests passed against Testcontainers in the corrected sparse checkout. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
