@@ -1,5 +1,14 @@
 # AI usage docs
 
+## 2026-12-12 — Verify PostgreSQL Testcontainers setup
+
+- AI assistance: OpenCode (GPT-6.2 Sol) verified that Testcontainers starts a disposable PostgreSQL 18 instance under Colima with the Docker socket override, applied the database component's migrations, and confirmed that the backend can read all 15 seeded rental items using the application role. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Renamed the existing API test file and equipment test for pytest discovery, wired both tests to the PostgreSQL fixture, and verified that both pass. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
+## 2026-12-12 — Diagnose backend health test collection
+
+- AI assistance: OpenCode (GPT-6.2 Sol) reproduced the pytest collection error, verified that the health test passes with `from main import app`, and confirmed that `tests.py` is skipped by default discovery. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
 ## 2026-12-11 — Find GitHub PR annotations for Oxfmt
 
 - AI assistance: OpenCode (GPT-6.2 Sol) researched GitHub Actions options for reporting Oxfmt changes on pull requests. The official Oxfmt action listed two files in frontend check run 149991970902, but GitHub recorded only a generic exit-code annotation. Local checks verified that the locked Oxfmt 0.74.0 with `--list-different` exits 0 on clean files, 1 with a filename list for formatting differences, and 2 for a parse error. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
