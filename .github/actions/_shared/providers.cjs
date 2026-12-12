@@ -333,8 +333,6 @@ function createProviders({ core, exec, env = process.env }) {
   }
 
   async function publishServiceDeployment(settingNames) {
-    const deployingBackend = env.COMPONENT === 'backend';
-
     const args = [
       'deploy',
       '--prebuilt',
@@ -351,21 +349,19 @@ function createProviders({ core, exec, env = process.env }) {
     for (const name of settingNames) args.push('--env', name);
 
     const deploymentUrl = await vercelCli(args);
-    if (deployingBackend) {
-      const healthPath = '/health';
-      const healthUrl = new URL(healthPath, deploymentUrl);
+    const healthPath = '/health';
+    const healthUrl = new URL(healthPath, deploymentUrl);
 
-      const response = await fetch(healthUrl, {
-        redirect: 'manual',
-        signal: AbortSignal.timeout(30_000),
-        headers: {},
-      });
+    const response = await fetch(healthUrl, {
+      redirect: 'manual',
+      signal: AbortSignal.timeout(30_000),
+      headers: {},
+    });
 
-      if (response.status !== 200 || (await response.json()).status !== 'ok') {
-        throw new Error(`Health check failed for ${healthPath} (HTTP ${response.status}).`);
-      }
-      core.info(`Backend health check passed: ${healthUrl} (HTTP ${response.status}, status: ok).`);
+    if (response.status !== 200 || (await response.json()).status !== 'ok') {
+      throw new Error(`Health check failed for ${healthPath} (HTTP ${response.status}).`);
     }
+    core.info(`Backend health check passed: ${healthUrl} (HTTP ${response.status}, status: ok).`);
 
      // The CLI waits for READY.
     return pointServiceAlias(deploymentUrl);
