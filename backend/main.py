@@ -1,7 +1,7 @@
 import os
 
 from authtuna import init_app, init_settings
-from fastapi import APIRouter, FastAPI
+from fastapi import APIRouter, FastAPI, HTTPException
 from scalar_fastapi import add_scalar_reference
 
 DEFAULT_FRONTEND_ORIGIN = "https://frontend.localhost"
@@ -54,7 +54,7 @@ def read_root():
 
 @api_router.get("/health")
 def health():
-    return {"status": "ok"}
+    raise HTTPException(status_code=500)
 
 
 if __name__ == "__main__":  # for debugging
