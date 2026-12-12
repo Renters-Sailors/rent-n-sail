@@ -353,7 +353,6 @@ function createProviders({ core, exec, env = process.env }) {
     const healthUrl = new URL(healthPath, deploymentUrl);
 
     const response = await fetch(healthUrl, {
-      redirect: 'manual',
       signal: AbortSignal.timeout(30_000),
       headers: {},
     });
