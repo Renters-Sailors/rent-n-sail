@@ -1,6 +1,7 @@
+import datetime
 import decimal
 from dataclasses import dataclass
-from datetime import date, time
+from datetime import time
 from enum import StrEnum
 
 from authtuna.core.database import User
@@ -58,16 +59,19 @@ class RentalEquipment(Base):
 
 class Reservation(Base):
     __tablename__ = "reservation"
+    __table_args__ = (CheckConstraint("quantity > 0", name="ck_reservation_quantity"),)
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     # A string, not an int: AuthTuna mints user ids as 32 random alphanumeric
     # characters. `User.id` instead of "users.id" because AuthTuna's table lives in a
     # separate MetaData, where a string name can't be resolved.
-    userId: Mapped[str] = mapped_column(
+    user_id: Mapped[str] = mapped_column(
         ForeignKey(User.id, name="reservation_userId_fkey", ondelete="CASCADE"),
         index=True,
     )
-    equipmentId: Mapped[int] = mapped_column(ForeignKey(RentalEquipment.id))
-    durationId: Mapped[RentalDuration] = mapped_column(
+    equipment_id: Mapped[int] = mapped_column(
+        ForeignKey(RentalEquipment.id), index=True
+    )
+    duration: Mapped[RentalDuration] = mapped_column(
         Enum(
             RentalDuration,
             native_enum=False,
@@ -77,8 +81,8 @@ class Reservation(Base):
             values_callable=lambda enum: [member.value for member in enum],
         )
     )
-    date: Mapped[date] = mapped_column(Date)
-    #  "HH:MM", or null for a full day.
-    startTime: Mapped[time | None] = mapped_column(Time, nullable=True)
+    date: Mapped[datetime.date] = mapped_column(Date)
+    # In the DB it is Time; "HH:MM" is only the JSON format.
+    start_time: Mapped[time | None] = mapped_column(Time, nullable=True)
     quantity: Mapped[int] = mapped_column()
     total: Mapped[decimal.Decimal] = mapped_column(Numeric(10, 2))

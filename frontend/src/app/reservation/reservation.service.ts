@@ -10,14 +10,14 @@ export class ReservationService {
   private readonly auth = inject(AuthService);
 
   /** The user's reservations, newest first; empty until loaded and while signed out. */
-  readonly reservations = httpResource(() => (this.auth.username() ? 'reservations/' : undefined), {
+  readonly reservations = httpResource(() => (this.auth.username() ? 'reservations' : undefined), {
     parse: parseReservations,
     defaultValue: [],
   });
 
   /** Saves a reservation and reloads the list. The date is sent as "YYYY-MM-DD". */
   async save(reservation: NewReservation): Promise<void> {
-    await this.api.post<Reservation>('reservations/', reservation);
+    await this.api.post<Reservation>('reservations', reservation);
     this.reservations.reload();
   }
 
