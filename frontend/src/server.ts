@@ -58,6 +58,10 @@ app.use('/api', (req, res, next) => {
   req.pipe(upstream);
 });
 
+app.use('/health', (_req, res) => {
+  return res.status(200).json({ status: 'ok' });
+});
+
 /**
  * Serve static files from /browser
  */

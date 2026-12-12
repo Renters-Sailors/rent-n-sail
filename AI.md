@@ -1,5 +1,13 @@
 # AI usage docs
 
+## 2026-12-12 — Plan a pre-promotion health check
+
+- AI assistance: OpenCode (GPT-6.2 Sol) traced the Vercel release flow and identified where to probe a staged deployment before moving production domains. Verified the CLI flags against Vercel's documentation. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Checked preview releases and forks, and identified the frontend's canonical-host redirect as a blocker for probing the candidate through `/api/health`. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Explained how to scope the proposed health check to backend releases while keeping the frontend release flow as-is. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Reviewed the backend probe in `providers.cjs` and showed where to replace the production deployment target arguments with `--prod --skip-domain`. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Added a GitHub Actions log for a successful backend health probe before promotion or alias assignment. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- 
 ## 2026-12-12 — Run component CI when GitHub configuration changes
 
 - AI assistance: OpenCode (GPT-6.2 Sol) updated the shared component change detector so changes under `.github/` trigger backend, frontend, and database jobs. Verified workflow-only changes, component changes, unrelated changes, and the manual override against the action's jq expressions. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).

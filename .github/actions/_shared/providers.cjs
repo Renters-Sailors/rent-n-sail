@@ -347,8 +347,23 @@ function createProviders({ core, exec, env = process.env }) {
     ];
     // Valueless --env reads each setting from the job environment, keeping values out of arguments.
     for (const name of settingNames) args.push('--env', name);
-    // The CLI waits for READY.
-    return pointServiceAlias(await vercelCli(args));
+
+    const deploymentUrl = await vercelCli(args);
+    const healthPath = '/health';
+    const healthUrl = new URL(healthPath, deploymentUrl);
+
+    const response = await fetch(healthUrl, {
+      signal: AbortSignal.timeout(30_000),
+      headers: {},
+    });
+
+    if (response.status !== 200 || (await response.json()).status !== 'ok') {
+      throw new Error(`Health check failed for ${healthPath} (HTTP ${response.status}).`);
+    }
+    core.info(`Component health check passed: ${healthUrl} (HTTP ${response.status}, status: ok).`);
+
+     // The CLI waits for READY.
+    return pointServiceAlias(deploymentUrl);
   }
 
   return {
