@@ -3,6 +3,9 @@
 ## 2026-12-12 — Run component CI when GitHub configuration changes
 
 - AI assistance: OpenCode (GPT-6.2 Sol) updated the shared component change detector so changes under `.github/` trigger backend, frontend, and database jobs. Verified workflow-only changes, component changes, unrelated changes, and the manual override against the action's jq expressions. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Explained that a `backend` substring would match `reusable-backend.yml` but also unrelated paths, and that matching the exact workflow path would avoid that. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Replaced the blanket `.github/` match with an optional exact workflow path, configured it for the backend, and verified nine cases including that a backend workflow-only change does not trigger frontend or database builds. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Restored the shared action's original substring matching and set only the backend workflow's search string to `backend` so it still picks up changes to `reusable-backend.yml`. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
 
 ## 2026-12-12 — Fix backend integration tests in CI
 
