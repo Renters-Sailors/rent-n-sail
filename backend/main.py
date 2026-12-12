@@ -66,7 +66,7 @@ def read_root():
 
 @api_router.get("/health")
 def health():
-    return {"status": "fail"}
+    return {"status": "ok"}
 
 
 if __name__ == "__main__":  # for debugging
