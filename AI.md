@@ -1,5 +1,25 @@
 # AI usage docs
 
+## 2026-12-12 — Run component CI when GitHub configuration changes
+
+- AI assistance: OpenCode (GPT-6.2 Sol) updated the shared component change detector so changes under `.github/` trigger backend, frontend, and database jobs. Verified workflow-only changes, component changes, unrelated changes, and the manual override against the action's jq expressions. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Explained that a `backend` substring would match `reusable-backend.yml` but also unrelated paths, and that matching the exact workflow path would avoid that. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Replaced the blanket `.github/` match with an optional exact workflow path, configured it for the backend, and verified nine cases including that a backend workflow-only change does not trigger frontend or database builds. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Restored the shared action's original substring matching and set only the backend workflow's search string to `backend` so it still picks up changes to `reusable-backend.yml`. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
+## 2026-12-12 — Fix backend integration tests in CI
+
+- AI assistance: OpenCode (GPT-6.2 Sol) reproduced PR #72's `FileNotFoundError` with the backend-only sparse checkout. Updated the reusable backend workflow to check out `database/` for the migrations and invoke `python -m pytest` so `main` is importable. All four tests passed against Testcontainers in the corrected sparse checkout. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
+## 2026-12-12 — Verify PostgreSQL Testcontainers setup
+
+- AI assistance: OpenCode (GPT-6.2 Sol) verified that Testcontainers starts a disposable PostgreSQL 18 instance under Colima with the Docker socket override, applied the database component's migrations, and confirmed that the backend can read all 15 seeded rental items using the application role. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Renamed the existing API test file and equipment test for pytest discovery, wired both tests to the PostgreSQL fixture, and verified that both pass. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
+## 2026-12-12 — Diagnose backend health test collection
+
+- AI assistance: OpenCode (GPT-6.2 Sol) reproduced the pytest collection error, verified that the health test passes with `from main import app`, and confirmed that `tests.py` is skipped by default discovery. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
 ## 2026-12-11 — Find GitHub PR annotations for Oxfmt
 
 - AI assistance: OpenCode (GPT-6.2 Sol) researched GitHub Actions options for reporting Oxfmt changes on pull requests. The official Oxfmt action listed two files in frontend check run 149991970902, but GitHub recorded only a generic exit-code annotation. Local checks verified that the locked Oxfmt 0.74.0 with `--list-different` exits 0 on clean files, 1 with a filename list for formatting differences, and 2 for a parse error. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
