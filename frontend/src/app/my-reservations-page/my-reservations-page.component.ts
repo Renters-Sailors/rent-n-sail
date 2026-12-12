@@ -25,6 +25,8 @@ export class MyReservationsPageComponent {
   protected readonly cancelling = signal<ReadonlySet<Reservation['id']>>(new Set());
   /** Why the last cancellation failed, if it did. */
   protected readonly cancelError = signal<string | null>(null);
+  /** Mirror of the backend cutoff; shown in the disabled button's tooltip. */
+  protected readonly cancellationCutoffDays = cancellationCutoffDays;
 
   /** Whether the cancellation cutoff still allows cancelling this reservation. */
   protected cancellable(reservation: Reservation): boolean {

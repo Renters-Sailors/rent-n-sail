@@ -49,18 +49,28 @@
                 }
               </p>
               <p class="total">{{ reservation.total | currency: 'USD' }}</p>
-              @if (cancellable(reservation)) {
+              @let cutoff = !cancellable(reservation);
+              <span class="cancel-wrap" [class.is-closed]="cutoff">
                 <button
                   type="button"
                   class="cancel"
-                  title="Cancel reservation"
-                  [attr.aria-label]="'Cancel ' + booking.item.name + ' reservation'"
-                  [disabled]="cancelling().has(reservation.id)"
+                  [title]="cutoff ? null : 'Cancel reservation'"
+                  [attr.aria-label]="
+                    cutoff
+                      ? 'Cancellation closed for ' + booking.item.name
+                      : 'Cancel ' + booking.item.name + ' reservation'
+                  "
+                  [disabled]="cutoff || cancelling().has(reservation.id)"
                   (click)="cancel(reservation.id, booking.item.name)"
                 >
                   <span class="material-symbols-outlined" aria-hidden="true">event_busy</span>
                 </button>
-              }
+                @if (cutoff) {
+                  <span class="cancel-hint" role="tooltip">
+                    Cancelling closes {{ cancellationCutoffDays }} day(s) before the reservation.
+                  </span>
+                }
+              </span>
             </li>
           }
         </ol>
