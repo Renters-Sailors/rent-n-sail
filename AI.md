@@ -1,5 +1,9 @@
 # AI usage docs
 
+## 2026-12-12 — Fix backend integration tests in CI
+
+- AI assistance: OpenCode (GPT-6.2 Sol) reproduced PR #72's `FileNotFoundError` with the backend-only sparse checkout. Updated the reusable backend workflow to check out `database/` for the migrations and invoke `python -m pytest` so `main` is importable. All four tests passed against Testcontainers in the corrected sparse checkout. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
 ## 2026-12-12 — Verify PostgreSQL Testcontainers setup
 
 - AI assistance: OpenCode (GPT-6.2 Sol) verified that Testcontainers starts a disposable PostgreSQL 18 instance under Colima with the Docker socket override, applied the database component's migrations, and confirmed that the backend can read all 15 seeded rental items using the application role. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
