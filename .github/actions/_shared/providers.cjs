@@ -334,14 +334,12 @@ function createProviders({ core, exec, env = process.env }) {
 
   async function publishServiceDeployment(settingNames) {
     const deployingBackend = env.COMPONENT === 'backend';
-    const deployingProduction = target === 'production';
 
     const args = [
       'deploy',
       '--prebuilt',
-      ...(deployingBackend && deployingProduction
-        ? ['--prod', '--skip-domain']
-        : ['--environment', target]),
+      '--environment',
+      target,
       '--meta',
       'githubDeployment=1',
       '--meta',
@@ -356,20 +354,17 @@ function createProviders({ core, exec, env = process.env }) {
     if (deployingBackend) {
       const healthPath = '/health';
       const healthUrl = new URL(healthPath, deploymentUrl);
-      const bypass = env.VERCEL_AUTOMATION_BYPASS_SECRET;
 
       const response = await fetch(healthUrl, {
         redirect: 'manual',
         signal: AbortSignal.timeout(30_000),
-        headers: bypass ? { 'x-vercel-protection-bypass': bypass } : {},
+        headers: {},
       });
 
       if (response.status !== 200 || (await response.json()).status !== 'ok') {
         throw new Error(`Health check failed for ${healthPath} (HTTP ${response.status}).`);
       }
       core.info(`Backend health check passed: ${healthUrl} (HTTP ${response.status}, status: ok).`);
-
-      if (deployingProduction) await vercelCli(['promote', deploymentUrl]);
     }
 
      // The CLI waits for READY.
