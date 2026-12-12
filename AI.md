@@ -1,5 +1,13 @@
 # AI usage docs
 
+## 2026-12-12 — Plan a pre-promotion health check
+
+- AI assistance: OpenCode (GPT-6.2 Sol) traced the Vercel release flow and identified where to probe a staged deployment before moving production domains. Verified the CLI flags against Vercel's documentation. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Checked preview releases and forks, and identified the frontend's canonical-host redirect as a blocker for probing the candidate through `/api/health`. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Explained how to scope the proposed health check to backend releases while keeping the frontend release flow as-is. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Reviewed the backend probe in `providers.cjs` and showed where to replace the production deployment target arguments with `--prod --skip-domain`. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Added a GitHub Actions log for a successful backend health probe before promotion or alias assignment. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- 
 ## 2026-12-11 — Find GitHub PR annotations for Oxfmt
 
 - AI assistance: OpenCode (GPT-6.2 Sol) researched GitHub Actions options for reporting Oxfmt changes on pull requests. The official Oxfmt action listed two files in frontend check run 149991970902, but GitHub recorded only a generic exit-code annotation. Local checks verified that the locked Oxfmt 0.74.0 with `--list-different` exits 0 on clean files, 1 with a filename list for formatting differences, and 2 for a parse error. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
