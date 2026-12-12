@@ -2,14 +2,15 @@ import datetime
 from decimal import Decimal
 from typing import Self
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import ConfigDict, Field, model_validator
 
+from api_model import ApiModel
 from clock import ClockTime
 from models import RentalDuration
 from opening_hours.schedule import OPENING_HOURS_BY_WEEKDAY
 
 
-class ReservationCreate(BaseModel):
+class ReservationCreate(ApiModel):
     equipment_id: int
     duration: RentalDuration
     date: datetime.date
@@ -47,7 +48,7 @@ class ReservationCreate(BaseModel):
         return self
 
 
-class ReservationResponse(BaseModel):
+class ReservationResponse(ApiModel):
     id: int
     equipment_id: int
     duration: RentalDuration

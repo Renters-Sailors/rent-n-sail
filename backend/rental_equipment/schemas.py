@@ -1,24 +1,26 @@
 import decimal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import ConfigDict
+
+from api_model import ApiModel
 
 
-class Capacity(BaseModel):
+class Capacity(ApiModel):
     model_config = ConfigDict(from_attributes=True)
 
     min: int
     max: int
 
 
-class Prices(BaseModel):
+class Prices(ApiModel):
     model_config = ConfigDict(from_attributes=True)
 
     hour: decimal.Decimal
-    two_hours: decimal.Decimal = Field(serialization_alias="two-hours")
-    full_day: decimal.Decimal = Field(serialization_alias="full-day")
+    two_hours: decimal.Decimal
+    full_day: decimal.Decimal
 
 
-class RentalEquipmentResponse(BaseModel):
+class RentalEquipmentResponse(ApiModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
@@ -31,5 +33,5 @@ class RentalEquipmentResponse(BaseModel):
     height: int
 
 
-class EquipmentNotFound(BaseModel):
+class EquipmentNotFound(ApiModel):
     detail: str = "Equipment not found"

@@ -28,8 +28,8 @@ class Prices:
 
 class RentalDuration(StrEnum):
     hour = "hour"
-    two_hours = "two-hours"
-    full_day = "full-day"
+    two_hours = "twoHours"
+    full_day = "fullDay"
 
 
 class RentalEquipment(Base):

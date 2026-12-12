@@ -17,10 +17,10 @@ const equipment = new Map([[kayak.id, kayak]]);
 let lastId = 0;
 const reservation = (date: string, startTime: string | null, duration = 'hour'): Reservation => ({
   id: ++lastId,
-  equipment_id: kayak.id,
+  equipmentId: kayak.id,
   duration,
   date: Temporal.PlainDate.from(date),
-  start_time: startTime,
+  startTime,
   quantity: 1,
   total: 18,
 });
@@ -42,14 +42,14 @@ describe('agenda', () => {
     const [day] = agenda(
       [
         reservation('2026-11-10', '14:00'),
-        reservation('2026-11-10', null, 'full-day'),
-        reservation('2026-11-10', '09:30', 'two-hours'),
+        reservation('2026-11-10', null, 'fullDay'),
+        reservation('2026-11-10', '09:30', 'twoHours'),
       ],
       equipment,
     );
 
     expect(
-      day.bookings.map(({ reservation, endTime }) => [reservation.start_time, endTime]),
+      day.bookings.map(({ reservation, endTime }) => [reservation.startTime, endTime]),
     ).toEqual([
       [null, null],
       ['09:30', '11:30'],
