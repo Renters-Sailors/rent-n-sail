@@ -1,11 +1,12 @@
 from typing import Annotated
 
-from pydantic import BaseModel, Field
+from pydantic import Field
 
+from api_model import ApiModel
 from clock import ClockTime
 
 
-class OpeningHours(BaseModel):
+class OpeningHours(ApiModel):
     """Hours for one weekday; days missing from the list are closed."""
 
     weekday: Annotated[int, Field(ge=1, le=7, description="ISO weekday, 1 = Monday")]

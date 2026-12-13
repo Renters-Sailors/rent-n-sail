@@ -6,14 +6,14 @@ from authtuna.core.encryption import encryption_utils
 from authtuna.integrations import auth_service
 from authtuna.integrations.fastapi_integration import get_current_user_optional
 from fastapi import APIRouter, Depends, Request, Response
-from pydantic import BaseModel
 
+from api_model import ApiModel
 from auth.display_name import display_name
 
 router = APIRouter(prefix="/session")
 
 
-class SessionUser(BaseModel):
+class SessionUser(ApiModel):
     username: str
 
 

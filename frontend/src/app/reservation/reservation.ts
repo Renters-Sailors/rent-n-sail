@@ -1,12 +1,12 @@
 /** A booked rental. */
 export interface Reservation {
   id: number;
-  equipment_id: number;
+  equipmentId: number;
   duration: string;
   /** The rental day. */
   date: Temporal.PlainDate;
   /** "HH:MM", or null for a full day. */
-  start_time: string | null;
+  startTime: string | null;
   quantity: number;
   total: number;
 }

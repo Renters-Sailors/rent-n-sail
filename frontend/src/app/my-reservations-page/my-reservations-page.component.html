@@ -27,7 +27,7 @@
             @let reservation = booking.reservation;
             <li>
               <p class="time">
-                @if (reservation.start_time; as startTime) {
+                @if (reservation.startTime; as startTime) {
                   <span>
                     <time>{{ startTime }}</time> – <time>{{ booking.endTime }}</time>
                   </span>
