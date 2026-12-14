@@ -33,6 +33,11 @@ const angularApp = new AngularNodeAppEngine({
   trustProxyHeaders: isDevMode(),
 });
 
+// CI checks the deployment URL before assigning the canonical alias to it.
+app.get('/health', (_req, res) => {
+  res.json({ status: 'ok' });
+});
+
 app.use((req, res, next) => {
   if (req.hostname !== canonicalFrontendUrl.hostname) {
     res.redirect(308, new URL(req.originalUrl, canonicalFrontendUrl).toString());
