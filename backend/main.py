@@ -6,6 +6,14 @@ from scalar_fastapi import add_scalar_reference
 
 DEFAULT_FRONTEND_ORIGIN = "https://frontend.localhost"
 
+# Routes that write or clear the session cookie themselves. AuthTuna's middleware skips them,
+# so it doesn't append its own session_token Set-Cookie after theirs.
+SESSION_COOKIE_ROUTES = {
+    "/login/passkey/complete",
+    "/register/passkey/complete",
+    "/session/sign-out",
+}
+
 
 auth_settings = init_settings(
     API_BASE_URL=os.getenv("API_BASE_URL", "http://localhost:8000"),
@@ -32,18 +40,22 @@ auth_settings = init_settings(
 
 from auth.login.router import router as login_router  # noqa: I001, E402
 from auth.register.router import router as register_router  # noqa: I001, E402
+from auth.session.router import router as session_router  # noqa: I001, E402
 from opening_hours.router import router as opening_hours_router  # noqa: I001, E402
 from rental_equipment.router import router as rental_equipment_router  # noqa: I001, E402
+from reservation.router import router as reservation_router  # noqa: I001, E402
 
 app = FastAPI()
-init_app(app)
+init_app(app, session_middleware_kwargs={"public_routes": SESSION_COOKIE_ROUTES})
 api_router = APIRouter()
 
 app.include_router(api_router)
 api_router.include_router(register_router, prefix="/register")
 api_router.include_router(login_router, prefix="/login")
+api_router.include_router(session_router)
 api_router.include_router(opening_hours_router)
 api_router.include_router(rental_equipment_router)
+api_router.include_router(reservation_router)
 add_scalar_reference(app, openapi_url="openapi.json")
 
 

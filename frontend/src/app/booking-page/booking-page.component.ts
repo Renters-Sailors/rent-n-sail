@@ -110,7 +110,7 @@ export class BookingPageComponent {
           : undefined;
       });
       // A full day has no start time to pick.
-      disabled(path.startTime, { when: ({ valueOf }) => valueOf(path.durationId) === 'full-day' });
+      disabled(path.startTime, { when: ({ valueOf }) => valueOf(path.durationId) === 'fullDay' });
       required(path.startTime);
       // "HH:MM" strings compare correctly as text.
       // A closed day has no hours to check against; the date shows that error.
@@ -148,7 +148,7 @@ export class BookingPageComponent {
     if (!date || !(await this.auth.ensureSignedIn('Sign in to book'))) return;
     await this.reservations.save({
       equipmentId: this.id(),
-      durationId,
+      duration: durationId,
       // Date inputs report the picked day at UTC midnight.
       date: Temporal.Instant.fromEpochMilliseconds(date.getTime())
         .toZonedDateTimeISO('UTC')
@@ -156,7 +156,6 @@ export class BookingPageComponent {
       // A full day has no start time; its field is disabled.
       startTime: this.bookingForm.startTime().disabled() ? null : startTime,
       quantity,
-      total: this.total(),
     });
     await this.router.navigateByUrl('/reservations');
   }

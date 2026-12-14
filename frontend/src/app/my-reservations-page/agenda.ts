@@ -24,7 +24,7 @@ const soonestFirst = (a: Reservation, b: Reservation): number =>
   (a.startTime ?? '').localeCompare(b.startTime ?? '');
 
 const bookingOf = (reservation: Reservation, item: RentalEquipment): Booking => {
-  const { hours } = rentalDurations[reservation.durationId];
+  const { hours } = rentalDurations[reservation.duration];
   const { startTime } = reservation;
   const endTime =
     startTime &&

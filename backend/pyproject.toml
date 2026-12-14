@@ -42,4 +42,5 @@ dev = [
     "pytest>=9.1.1",
     "pytest-github-actions-annotate-failures>=0.4.2",
     "ruff>=0.17.2",
+    "testcontainers[postgres]>=4.15.0",
 ]

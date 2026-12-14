@@ -15,10 +15,10 @@ const kayak: RentalEquipment = {
 const equipment = new Map([[kayak.id, kayak]]);
 
 let lastId = 0;
-const reservation = (date: string, startTime: string | null, durationId = 'hour'): Reservation => ({
+const reservation = (date: string, startTime: string | null, duration = 'hour'): Reservation => ({
   id: ++lastId,
   equipmentId: kayak.id,
-  durationId,
+  duration,
   date: Temporal.PlainDate.from(date),
   startTime,
   quantity: 1,
@@ -42,8 +42,8 @@ describe('agenda', () => {
     const [day] = agenda(
       [
         reservation('2026-11-10', '14:00'),
-        reservation('2026-11-10', null, 'full-day'),
-        reservation('2026-11-10', '09:30', 'two-hours'),
+        reservation('2026-11-10', null, 'fullDay'),
+        reservation('2026-11-10', '09:30', 'twoHours'),
       ],
       equipment,
     );

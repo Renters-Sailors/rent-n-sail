@@ -17,6 +17,8 @@ export class AuthService {
 
   /** `undefined` until the server has been asked; `null` when signed out. */
   private readonly user = signal<SessionUser | null | undefined>(undefined);
+  /** The signed-in user; a new object whenever the account changes. */
+  readonly currentUser = this.user.asReadonly();
   private readonly pending = signal<SignInPrompt | null>(null);
 
   readonly username = computed(() => this.user()?.username ?? null);
@@ -51,7 +53,7 @@ export class AuthService {
   }
 
   async signOut(): Promise<void> {
-    await this.api.delete<void>('session');
+    await this.api.post<void>('session/sign-out', null);
     this.user.set(null);
   }
 

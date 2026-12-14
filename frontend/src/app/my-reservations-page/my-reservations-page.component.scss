@@ -161,9 +161,21 @@ figure {
   font-variant-numeric: tabular-nums;
 }
 
-.cancel {
+.cancel-wrap {
+  position: relative;
   grid-area: cancel;
   justify-self: end;
+
+  // The hint explains why the button is disabled; it also shows for keyboard focus.
+  &:hover .cancel-hint,
+  &:focus-within .cancel-hint {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cancel {
   display: grid;
   padding: 0.4rem;
   border: 0;
@@ -177,6 +189,42 @@ figure {
     opacity: 0.6;
     cursor: progress;
   }
+}
+
+// Cancellation closed: the hover hint carries the reason, so not-allowed, not progress.
+.cancel-wrap.is-closed .cancel:disabled {
+  cursor: not-allowed;
+}
+
+.cancel-hint {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  z-index: 1;
+
+  width: max-content;
+  max-width: min(16rem, 70vw);
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.5rem;
+
+  color: var(--color-white);
+  font-size: 0.8rem;
+  line-height: 1.3;
+  text-align: left;
+
+  background: color-mix(in srgb, var(--color-black) 85%, transparent);
+  box-shadow: 0 0.25rem 0.75rem color-mix(in srgb, var(--color-black) 25%, transparent);
+
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(0.25rem);
+  transition:
+    opacity 120ms ease,
+    transform 120ms ease,
+    visibility 120ms;
+
+  // Hovering the wrapper keeps the hint open; the hint itself must not steal that hover.
+  pointer-events: none;
 }
 
 a {
