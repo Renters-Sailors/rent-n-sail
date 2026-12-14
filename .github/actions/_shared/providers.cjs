@@ -355,7 +355,6 @@ function createProviders({ core, exec, env = process.env }) {
 
     const response = await fetch(healthUrl, {
       signal: AbortSignal.timeout(30_000),
-      redirect: 'manual',
     });
 
     if (response.status !== 200 || (await response.json()).status !== 'ok') {
