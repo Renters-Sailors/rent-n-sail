@@ -1,5 +1,10 @@
 # AI usage docs
 
+## 2026-12-14 — Check the frontend deployment directly
+
+- AI assistance: OpenCode (GPT-6.2 Sol) moved the frontend `/health` route ahead of the canonical-host redirect and made the shared release probe reject redirects. Verified that the built SSR server returns `200` on the candidate's `/health` while `/` still redirects, and that the probe rejects a `308` without contacting its redirect target. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+- Follow-up: Applied the fix to the existing `feat/health-check-before-backend-promotion` branch and removed the separate local fix branch. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
+
 ## 2026-12-12 — Plan a pre-promotion health check
 
 - AI assistance: OpenCode (GPT-6.2 Sol) traced the Vercel release flow and identified where to probe a staged deployment before moving production domains. Verified the CLI flags against Vercel's documentation. Attribution: `@Buzeqq` (Miłosz Chojnacki, verified with `gh api user`).
